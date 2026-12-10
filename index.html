@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro Studio · Personalized ROI</title>
+<style>
+:root{--ink:#0d0f0e;--panel:#151917;--line:#2a2e2b;--gold:#c8a15a;--paper:#f4f1ea;--dim:#9aa09a;--dim2:#7e847e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding:22px 18px 60px}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;gap:12px}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.controls{display:flex;gap:8px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--paper);border:1px solid var(--line);padding:8px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button.primary{background:var(--gold);color:#14120c;border-color:var(--gold);font-weight:700}
+button.primary:hover{filter:brightness(1.08);color:#14120c}
+.kick{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);margin-top:30px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-1px;margin-top:10px;font-weight:800}
+.who{margin-top:8px;font-size:15px;color:var(--dim)}
+.who b{color:var(--paper)}
+.hero{margin-top:26px;background:var(--panel);border-left:4px solid var(--gold);padding:24px 22px}
+.hero .lbl{font-size:13px;color:var(--dim)}
+.hero .big{font-size:52px;font-weight:800;letter-spacing:-2.5px;color:var(--gold);line-height:1;margin-top:6px}
+.hero .sub{font-size:13px;color:var(--dim2);margin-top:10px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.cell{background:#141816;border:1px solid #232824;padding:16px 14px}
+.cell .k{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim2);line-height:1.3}
+.cell .v{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:8px}
+.cell .d{font-size:11px;color:var(--dim2);margin-top:4px}
+.rows{margin-top:20px}
+.row{display:flex;justify-content:space-between;font-size:15px;padding:12px 0;border-bottom:1px solid #232824;gap:12px}
+.row b{font-weight:700;white-space:nowrap}
+.payback{margin-top:22px;background:var(--panel);padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.payback .l{font-size:14px;color:var(--dim);max-width:60%}
+.payback .n{font-size:38px;font-weight:800;letter-spacing:-1.5px}
+.payback .u{font-size:13px;color:var(--dim2);display:block;margin-top:2px;font-weight:400;letter-spacing:0}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--dim2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.editor{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editor summary{padding:14px 16px;cursor:pointer;font-size:13px;color:var(--gold);list-style:none}
+.editor summary::-webkit-details-marker{display:none}
+.editor summary:before{content:"+ ";font-weight:700}
+.editor[open] summary:before{content:"– "}
+.ebody{padding:4px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--dim2);margin-bottom:6px}
+input{width:100%;background:#0a0c0b;border:1px solid #2a2e2b;color:var(--paper);font:inherit;font-size:15px;padding:10px 12px;border-radius:6px}
+input:focus{outline:none;border-color:var(--gold)}
+.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--dim2);margin-top:10px;line-height:1.5;grid-column:1/-1}
+.share{margin-top:14px;display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap}
+.share input{font-size:12px;color:var(--dim)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--gold);color:#14120c;font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:520px){
+ h1{font-size:26px}.hero .big{font-size:40px}.grid{grid-template-columns:1fr 1fr}
+ .cell .v{font-size:19px}.payback .n{font-size:30px}.ebody{grid-template-columns:1fr}
+ body{padding:18px 14px 50px}
+}
+@media print{
+ body{background:#fff;color:#111;padding:0}
+ .editor,.controls,.toast{display:none!important}
+ .hero,.payback{background:#f6f3ec;border-color:#c8a15a}
+ .cell{background:#faf8f3;border-color:#e2ddd0}
+ .row{border-color:#e2ddd0}
+ .hero .big,.kick,.logo span{color:#a8802f}
+ .who b,h1,.cell .v,.payback .n{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">faro<span>.</span></div>
+    <div class="controls">
+      <button id="lang">ES</button>
+      <button id="print">PDF</button>
+    </div>
+  </div>
+
+  <div class="kick" id="kick">Personalized for</div>
+  <h1 id="headline">What the platform takes<br>from your own guests</h1>
+  <div class="who"><b id="villaName">Your villa</b></div>
+
+  <div class="hero">
+    <div class="lbl" id="savedLbl">You keep instead of the platform</div>
+    <div class="big" id="saved">$0</div>
+    <div class="sub" id="savedSub"></div>
+  </div>
+
+  <div class="grid">
+    <div class="cell"><div class="k" id="kRate">Nightly rate</div><div class="v" id="vRate">$0</div><div class="d">USD</div></div>
+    <div class="cell"><div class="k" id="kNights">Nights a year</div><div class="v" id="vNights">0</div><div class="d" id="dOcc">0%</div></div>
+    <div class="cell"><div class="k" id="kPer">Per stay</div><div class="v" id="vPer">$0</div><div class="d" id="dDirect">Booking direct</div></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><span id="rDirect">Booking direct</span><b id="vDirect">$0</b></div>
+    <div class="row"><span id="rOta">Through the platform</span><b id="vOta">$0</b></div>
+  </div>
+
+  <div class="payback">
+    <div class="l" id="pbLbl">The site pays for itself in</div>
+    <div><span class="n" id="pbN">0</span><span class="u" id="pbU">direct bookings</span></div>
+  </div>
+
+  <details class="editor">
+    <summary id="editLbl">Edit the numbers</summary>
+    <div class="ebody">
+      <div class="full"><label id="lName">Villa name</label><input id="iName" placeholder="Casa Descalza"></div>
+      <div><label id="lRate">Nightly rate (USD)</label><input id="iRate" type="number" value="1625"></div>
+      <div><label id="lOcc">Occupancy %</label><input id="iOcc" type="number" value="55"></div>
+      <div><label id="lStay">Nights per booking</label><input id="iStay" type="number" value="6"></div>
+      <div><label id="lFee">Platform fee %</label><input id="iFee" type="number" value="16" step="0.5"></div>
+      <div class="hint" id="hint"></div>
+      <div class="share">
+        <input id="shareUrl" readonly>
+        <button id="copy">Copy link</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="foot">
+    <span id="cta">Book direct. Keep the relationship.</span>
+    <span>Faro Studio · Puerto Escondido · farostudio.design</span>
+  </div>
+</div>
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+var SITE=1200, SHIFT=0.25;
+var L={
+ en:{kick:"Personalized for",head:"What the platform takes<br>from your own guests",saved:"You keep instead of the platform",
+  kRate:"Nightly rate",kNights:"Nights a year",kPer:"Per stay",dDirect:"Booking direct",rDirect:"Booking direct",
+  rOta:"Through the platform",pb:"The site pays for itself in",pbU:"direct bookings",name:"Your villa",
+  lName:"Villa name",lRate:"Nightly rate (USD)",lOcc:"Occupancy %",lStay:"Nights per booking",lFee:"Platform fee %",
+  edit:"Edit the numbers",hint:"Shift to direct is set at 25% of nights. Fee defaults to 16%, the host-only rate since September. Use 3% for hosts on the old split model.",
+  cta:"Book direct. Keep the relationship.",sub:function(n,o){return "Nights moved to direct: "+n+" a year, at "+o+"% occupancy."},
+  toast:"Link copied",pdf:"PDF"},
+ es:{kick:"Personalizado para",head:"Lo que la plataforma se lleva<br>de tus propios huéspedes",saved:"Te quedas en vez de dárselo a la plataforma",
+  kRate:"Tarifa por noche",kNights:"Noches al año",kPer:"Por estancia",dDirect:"Reservando directo",rDirect:"Reservando directo",
+  rOta:"Por la plataforma",pb:"El sitio se paga solo en",pbU:"reservas directas",name:"Tu villa",
+  lName:"Nombre de la villa",lRate:"Tarifa por noche (USD)",lOcc:"Ocupación %",lStay:"Noches por reserva",lFee:"Comisión %",
+  edit:"Editar los números",hint:"Se asume que el 25% de las noches pasan a directo. La comisión por defecto es 16%, la tarifa host-only desde septiembre. Usa 3% si el anfitrión sigue en el modelo anterior.",
+  cta:"Reserva directa. La relación es tuya.",sub:function(n,o){return "Noches pasadas a directo: "+n+" al año, con "+o+"% de ocupación."},
+  toast:"Enlace copiado",pdf:"PDF"}
+};
+var lang="en";
+var q=new URLSearchParams(location.search);
+if(q.get("lang")==="es")lang="es";
+var el=function(id){return document.getElementById(id)};
+var state={
+ name:q.get("villa")||"Casa Descalza",
+ rate:parseFloat(q.get("rate"))||1625,
+ occ:parseFloat(q.get("occ"))||55,
+ stay:parseInt(q.get("nights"))||6,
+ fee:parseFloat(q.get("fee"))||16
+};
+function money(v){return "$"+Math.round(v).toLocaleString("en-US")}
+function render(){
+ var t=L[lang];
+ el("kick").textContent=t.kick; el("headline").innerHTML=t.head;
+ el("savedLbl").textContent=t.saved; el("kRate").textContent=t.kRate;
+ el("kNights").textContent=t.kNights; el("kPer").textContent=t.kPer;
+ el("dDirect").textContent=t.dDirect; el("rDirect").textContent=t.rDirect;
+ el("rOta").textContent=t.rOta; el("pbLbl").textContent=t.pb; el("pbU").textContent=t.pbU;
+ el("editLbl").textContent=t.edit; el("hint").textContent=t.hint; el("cta").textContent=t.cta;
+ el("lName").textContent=t.lName; el("lRate").textContent=t.lRate; el("lOcc").textContent=t.lOcc;
+ el("lStay").textContent=t.lStay; el("lFee").textContent=t.lFee;
+ el("lang").textContent=lang==="en"?"ES":"EN";
+ el("villaName").textContent=state.name||t.name;
+ el("dOcc").textContent=Math.round(state.occ)+"%";
+
+ var yearNights=365*state.occ/100;
+ var directN=yearNights*SHIFT;
+ var feeSaved=directN*state.rate*(state.fee/100);
+ var keepDirect=state.stay*state.rate;
+ var keepOta=keepDirect*(1-state.fee/100);
+ var perBooking=state.stay*state.rate*(state.fee/100);
+ var payback=perBooking>0?SITE/perBooking:0;
+
+ el("saved").textContent=money(feeSaved);
+ el("savedSub").textContent=t.sub(Math.round(directN),Math.round(state.occ));
+ el("vRate").textContent=money(state.rate);
+ el("vNights").textContent=Math.round(yearNights);
+ el("vPer").textContent=money(keepDirect);
+ el("vDirect").textContent=money(keepDirect);
+ el("vOta").textContent=money(keepOta);
+ el("pbN").textContent=payback.toFixed(1);
+
+ var f=document.activeElement;
+ if(f!==el("iName"))el("iName").value=state.name;
+ if(f!==el("iRate"))el("iRate").value=state.rate;
+ if(f!==el("iOcc"))el("iOcc").value=state.occ;
+ if(f!==el("iStay"))el("iStay").value=state.stay;
+ if(f!==el("iFee"))el("iFee").value=state.fee;
+
+ var u=new URL(location.href);
+ u.search="";
+ u.searchParams.set("villa",state.name);
+ u.searchParams.set("rate",state.rate);
+ u.searchParams.set("occ",state.occ);
+ u.searchParams.set("nights",state.stay);
+ u.searchParams.set("fee",state.fee);
+ if(lang==="es")u.searchParams.set("lang","es");
+ el("shareUrl").value=u.toString();
+}
+[["iName","name"],["iRate","rate"],["iOcc","occ"],["iStay","stay"],["iFee","fee"]].forEach(function(pair){
+ el(pair[0]).addEventListener("input",function(){
+  var v=this.value;
+  if(pair[1]==="name"){state.name=v;}
+  else{state[pair[1]]=parseFloat(v)||0;}
+  render();
+ });
+});
+el("lang").onclick=function(){lang=lang==="en"?"es":"en";render()};
+el("print").onclick=function(){window.print()};
+el("copy").onclick=function(){
+ var f=el("shareUrl");f.select();f.setSelectionRange(0,99999);
+ try{document.execCommand("copy")}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(f.value).catch(function(){});
+ var t=el("toast");t.textContent=L[lang].toast;t.classList.add("on");
+ setTimeout(function(){t.classList.remove("on")},1600);
+};
+render();
+</script>
+</body>
+</html>
